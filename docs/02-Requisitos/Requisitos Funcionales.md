@@ -10,9 +10,9 @@ La aplicación debe abrir directamente desde el navegador, sin inicio de sesión
 
 ## RF-02 · Dar de alta a un empleado
 
-El administrador registra al empleado con nombres, apellidos y DNI en campos separados. Estos datos son obligatorios. El puesto es opcional y el DNI identifica de forma única el registro.
+El administrador registra al empleado con nombres, apellidos y DNI en campos separados. Estos datos son obligatorios. El puesto es opcional y el DNI identifica de forma única el registro. El DNI debe tener exactamente ocho dígitos y conserva los ceros iniciales.
 
-**Criterio de aceptación.** Se pueden guardar dos empleados con los mismos nombres y apellidos si tienen distintos DNI. Si falta un campo obligatorio o el DNI ya está registrado, la aplicación informa el motivo y rechaza el alta. El puesto, cuando se completa, aparece en el listado de personal.
+**Criterio de aceptación.** Se pueden guardar dos empleados con los mismos nombres y apellidos si tienen distintos DNI. Si falta un campo obligatorio o el DNI es inválido o ya está registrado, la aplicación informa el motivo y rechaza el alta. El puesto, cuando se completa, aparece en el listado de personal.
 
 ## RF-03 · Buscar y seleccionar a un empleado
 
@@ -61,3 +61,9 @@ Para cada empleado y fecha de Lima (`America/Lima`), la aplicación permite regi
 El administrador puede activar la cámara desde **Asistencia**. Mientras esté activa, la aplicación toma una foto al pulsar **Marcar Asistencia**. En celular solicita la trasera por defecto y permite cambiar a la frontal. Si la cámara está apagada, no hay permiso o la foto no puede capturarse o guardarse, el administrador puede completar la marcación.
 
 **Criterio de aceptación.** Desde una página con acceso a la cámara, activa la cámara trasera, registra una entrada, cambia a la frontal y registra la salida. Tras recargar, cada foto aparece en la marcación correspondiente de **Historial**. Con la cámara apagada o sin permiso, una marcación válida también se guarda.
+
+## RF-10 · Editar los datos de un empleado
+
+En **Registro**, el administrador puede abrir la edición desde el icono de lápiz de cada empleado. Puede cambiar los nombres, apellidos, DNI y puesto con las mismas validaciones del alta y cancelar la edición.
+
+**Criterio de aceptación.** Al guardar, la ficha se actualiza y los datos se conservan al recargar. Si se cambia a un DNI válido y disponible, las marcaciones y fotos de esa persona siguen visibles en su historial. Un DNI inválido o duplicado impide guardar. Al cancelar, los datos guardados se conservan.

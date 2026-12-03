@@ -9,7 +9,7 @@ Como administrador, quiero registrar los nombres, apellidos y DNI de un empleado
 **Criterios de aceptación**
 
 - Cuando abro la demo desde el navegador, puedo comenzar un alta directamente, sin iniciar sesión.
-- Si ingreso los nombres, apellidos y un DNI nuevo, el sistema guarda al empleado. También guarda el puesto si lo ingreso.
+- Si ingreso los nombres, apellidos y un DNI nuevo de ocho dígitos, el sistema guarda al empleado. También guarda el puesto si lo ingreso.
 - Si falta un campo obligatorio o si el DNI ya está registrado, el sistema explica el motivo y rechaza el alta.
 
 **Requisitos relacionados** · RF-01 y RF-02.

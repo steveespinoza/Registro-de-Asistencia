@@ -232,7 +232,9 @@ p {
 .icono--asistencia::before,
 .icono--historial::before,
 .icono--buscar::before,
-.icono--buscar::after {
+.icono--buscar::after,
+.icono--editar::before,
+.icono--editar::after {
   position: absolute;
   content: "";
 }
@@ -292,6 +294,23 @@ p {
   background: currentColor;
   transform: rotate(45deg);
   transform-origin: left center;
+}
+
+.icono--editar {
+  transform: rotate(-45deg);
+}
+
+.icono--editar::before {
+  inset: 5px 0 auto 4px;
+  block-size: 6px;
+  border: 1.5px solid currentColor;
+  border-radius: 0 2px 2px 0;
+}
+
+.icono--editar::after {
+  inset: 5px auto auto 0;
+  border-block: 3px solid transparent;
+  border-inline-end: 4px solid currentColor;
 }
 
 .contenido {
@@ -386,11 +405,40 @@ p {
 }
 
 .campos-formulario {
+  align-items: start;
   gap: 14px 12px;
 }
 
-.formulario > .boton {
+.formulario__acciones {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 8px;
   margin-block-start: 16px;
+}
+
+.formulario__acciones .boton--principal {
+  flex: auto;
+}
+
+.formulario__ayuda {
+  color: var(--text-muted);
+  font-size: 0.75rem;
+}
+
+.formulario > .formulario__ayuda {
+  margin-block-end: 12px;
+}
+
+.dialogo-empleado {
+  inline-size: min(32rem, calc(100% - 2 * var(--page-x)));
+  max-block-size: calc(100dvh - 2 * var(--page-x));
+  overflow: auto;
+  color: var(--text);
+}
+
+.dialogo-empleado::backdrop {
+  background: var(--menu-overlay);
 }
 
 .campo label {
@@ -626,6 +674,19 @@ p {
 
 .empleado--seleccionable {
   cursor: pointer;
+}
+
+.empleado__editar {
+  display: grid;
+  flex: none;
+  place-items: center;
+  inline-size: 44px;
+  padding: 0;
+  margin-inline-start: auto;
+}
+
+.empleado__editar:hover {
+  background: var(--bg-hover);
 }
 
 .empleado--seleccionable:hover {

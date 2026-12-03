@@ -2,9 +2,9 @@
 
 El administrador opera la demo desde el navegador. Su trabajo consiste en identificar al empleado correcto y registrar su entrada o salida cuando ocurre.
 
-## Dar de alta al personal
+## Dar de alta y editar al personal
 
-El administrador ingresa los nombres, apellidos y DNI del empleado. Puede agregar su puesto. Dos personas pueden compartir el mismo nombre si sus DNI son distintos. Si el DNI ya está registrado, el sistema rechaza el alta.
+El administrador ingresa los nombres, apellidos y DNI de ocho dígitos del empleado. Puede agregar su puesto. Dos personas pueden compartir el mismo nombre si sus DNI son distintos. Desde **Registro**, puede editar los cuatro campos de una ficha. Si cambia el DNI, la aplicación conserva las marcaciones asociadas a esa persona.
 
 ## Registrar una entrada o salida
 
@@ -22,6 +22,6 @@ El administrador busca por nombre y selecciona al empleado para consultar sus en
 
 ## Alcance de la demo
 
-El acceso es directo, sin inicio de sesión. El flujo cubre marcaciones hechas en el momento. La recuperación de marcaciones olvidadas y la corrección de errores quedan fuera del alcance de la demo.
+El acceso es directo, sin inicio de sesión. El flujo cubre marcaciones hechas en el momento. La recuperación y la corrección de marcaciones quedan fuera del alcance de la demo.
 
 Consulta [[Actores]] y [[Problema y Objetivo]].
