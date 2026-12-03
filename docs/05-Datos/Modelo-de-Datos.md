@@ -6,12 +6,14 @@ El MVP guarda empleados y marcaciones en el navegador. El DNI identifica a cada 
 
 | Campo | Tipo | Regla |
 | --- | --- | --- |
-| `dni` | Texto | Obligatorio y único. Se guarda como texto para conservar los ceros iniciales. |
-| `nombres` | Texto | Obligatorio en las altas nuevas. Se usa para buscar. |
-| `apellidos` | Texto | Obligatorio en las altas nuevas. Se usa para buscar. |
+| `dni` | Texto | Obligatorio y único. En altas y ediciones debe tener ocho dígitos y conserva los ceros iniciales. |
+| `nombres` | Texto | Obligatorio en altas y ediciones. Se usa para buscar. |
+| `apellidos` | Texto | Obligatorio en altas y ediciones. Se usa para buscar. |
 | `puesto` | Texto | Opcional. Se omite cuando el campo se deja vacío. |
 
-La aplicación muestra el nombre completo a partir de los nombres y apellidos. Los registros anteriores conservan su campo `nombre` y siguen disponibles para la búsqueda y la consulta.
+La aplicación muestra el nombre completo a partir de los nombres y apellidos. Los registros anteriores con un campo `nombre` o un DNI de otro formato siguen disponibles para la búsqueda y la consulta. Cuando se editan, el administrador separa los nombres y apellidos si corresponde y guarda un DNI válido.
+
+Al cambiar el DNI, la aplicación actualiza la ficha y el campo `dniEmpleado` de sus marcaciones en la misma escritura. Cada marcación conserva su identificador, su instante y sus referencias de entrada y foto. [[Requisitos Funcionales#RF-10 · Editar los datos de un empleado|Edición de personal]]
 
 ## Marcación
 

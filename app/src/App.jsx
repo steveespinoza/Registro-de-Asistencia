@@ -9,7 +9,7 @@ import SelectorEmpleado from './componentes/SelectorEmpleado.jsx'
 import { eliminarFoto, guardarFoto } from './datos/fotosLocal.js'
 import { actualizarRegistro, cargarRegistro, observarRegistro } from './datos/registroLocal.js'
 import { registrarMarcacion } from './dominio/asistencia.js'
-import { darDeAltaEmpleado } from './dominio/empleados.js'
+import { darDeAltaEmpleado, editarEmpleado } from './dominio/empleados.js'
 import { leerVista, observarVista, VISTAS } from './navegacion.js'
 
 const accesoHistorial = { id: 'titulo-historial', irA: 'Ir al historial' }
@@ -46,6 +46,14 @@ export default function App() {
   async function guardarEmpleado(campos) {
     await actualizarRegistro(actual => darDeAltaEmpleado(actual, campos))
     recargarRegistro()
+  }
+
+  async function guardarEdicion(empleado, campos) {
+    await actualizarRegistro(actual => editarEmpleado(actual, empleado, campos))
+    const dniNuevo = campos.dni.trim()
+    setDniSeleccionado(dni => dni === empleado.dni ? dniNuevo : dni)
+    recargarRegistro()
+    return dniNuevo
   }
 
   async function guardarMarcacion({ tipo, instante, foto }) {
@@ -86,7 +94,7 @@ export default function App() {
         {vista === 'registro' && (
           <div className="columnas-vista">
             <FormularioEmpleado disponible={registro !== null} onGuardar={guardarEmpleado} />
-            {registro && <BusquedaEmpleados empleados={registro.empleados} />}
+            {registro && <BusquedaEmpleados empleados={registro.empleados} onEditar={guardarEdicion} />}
           </div>
         )}
 

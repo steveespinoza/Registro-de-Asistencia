@@ -6,7 +6,7 @@ El MVP es una demo web para que el administrador registre al personal, marque su
 
 | Función | Qué permite hacer |
 | --- | --- |
-| Alta de personal | Registrar nombres, apellidos y un DNI único, con un campo opcional para el puesto. |
+| Alta y edición de personal | Registrar y editar nombres, apellidos y un DNI único de ocho dígitos, con un campo opcional para el puesto. |
 | Búsqueda de personal | Buscar por nombres o apellidos. Los resultados muestran el DNI para distinguir a personas con el mismo nombre. |
 | Marcación de asistencia | Registrar la entrada o salida del empleado seleccionado. La aplicación captura la fecha y hora automáticamente y las muestra con segundos en hora de Lima. |
 | Foto opcional | Tomar una foto al marcar si la cámara está activa. En un celular, el navegador solicita primero la cámara trasera y el administrador puede cambiar a la frontal. La foto se puede consultar en el historial. |
@@ -15,7 +15,7 @@ El MVP es una demo web para que el administrador registre al personal, marque su
 
 ## Navegación
 
-- **Registro** permite dar de alta y consultar el personal registrado.
+- **Registro** permite dar de alta, consultar y editar las fichas del personal.
 - **Asistencia** reúne la búsqueda y la marcación en un panel. Desde la segunda letra, el desplegable permite elegir al empleado por nombre y DNI para marcar su entrada o salida.
 - **Historial** permite buscar a un empleado y consultar sus asistencias por DNI.
 
